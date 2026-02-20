@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة هديل الأثر</title>
+    <meta name="description" content="منصة إلكترونية تفاعلية للسرد الرقمي لمدينة رسول الله ﷺ للناشئة والأطفال.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-transition">
+
+    <!-- Sky Background with animated elements -->
+    <div class="sky-background">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="cloud cloud-4"></div>
+        <!-- Twinkling stars -->
+        <div class="stars"></div>
+    </div>
+
+    <!-- Animated Characters (Hadeel & Mother) -->
+    <div id="hadeel-character" class="character hadeel float-anim">
+        <img src="images/hadeel.png" alt="هديل">
+    </div>
+
+    <div id="mother-character" class="character mother float-anim">
+        <img src="images/mother.png" alt="أم هديل">
+    </div>
+
+    <!-- User Profile Widget (Top Left) -->
+    <div id="mini-profile" class="mini-profile glass-effect hidden" onclick="navigateTo('profile.html')">
+        <span id="user-name-display" class="user-name"></span>
+        <div class="rose-badge">
+            <span id="user-roses-display">0</span>
+            <i class="fa-solid fa-seedling flower-icon"></i>
+        </div>
+    </div>
+
+    <header class="header hero">
+        <div class="container fade-in-up">
+            <h1 class="logo glow-text pulse-anim">هديل الأثر</h1>
+            <p class="subtitle bounce-in">رحلة ممتعة في معالم مدينة الرسول ﷺ</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="action-buttons-wrapper fade-in-up" style="animation-delay: 0.3s;">
+
+                <!-- Action 1: Start Journey -->
+                <button class="action-btn card-hover" onclick="navigateTo('journey.html')">
+                    <div class="btn-icon pulse-on-hover"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h2>ابدأ الرحلة</h2>
+                    <p>استكشف معالم المدينة واستمع للقصص المشوقة</p>
+                    <div class="btn-glow"></div>
+                </button>
+
+                <!-- Action 2: Ask Hadeel -->
+                <button class="action-btn card-hover" onclick="navigateTo('ask.html')">
+                    <div class="btn-icon pulse-on-hover"><i class="fa-solid fa-circle-question"></i></div>
+                    <h2>اسأل هديل</h2>
+                    <p>لديك سؤال تاريخي؟ هديل هنا لتجيبك وتلعب معك</p>
+                    <div class="btn-glow"></div>
+                </button>
+
+                <!-- Action 3: Join Us -->
+                <button class="action-btn card-hover" id="btn-join" onclick="navigateTo('join.html')">
+                    <div class="btn-icon pulse-on-hover"><i class="fa-solid fa-child-reaching"></i></div>
+                    <h2 id="join-title">انضم إلينا</h2>
+                    <p id="join-desc">أنشئ ملفك واجمع الوردات الجميلة في حديقتك</p>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Source Icon at bottom left -->
+    <div class="sources-icon slide-in-bottom" onclick="navigateTo('sources.html')" title="مصادرنا">
+        <i class="fa-solid fa-book-open"></i> مصادرنا
+    </div>
+
+    <!-- Page Transition Overlay -->
+    <div id="page-transition-overlay" class="transition-overlay">
+        <div class="loader-flower"><i class="fa-solid fa-seedling"></i></div>
+    </div>
+
+    <!-- Main Script -->
+    <script src="js/script.js"></script>
+    <script>
+        // Specific index page logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const userState = loadState();
+            if (userState && userState.isLoggedIn) {
+                document.getElementById('btn-join').onclick = function () { navigateTo('profile.html') };
+                document.getElementById('join-title').innerText = "ملفي الشخصي";
+                document.getElementById('join-desc').innerText = "تفقد حديقتك الجميلة وعدد ورداتك";
+            }
+        });
+    </script>
+</body>
+
+</html>

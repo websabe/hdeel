@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملفي الشخصي | هديل الأثر</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-transition">
+
+    <!-- Sky Background -->
+    <div class="sky-background">
+        <div class="stars"></div>
+    </div>
+
+    <!-- Small Flying Characters -->
+    <div class="doves-small">
+        <div class="character hadeel float-anim">
+            <img src="images/hadeel.png" alt="هديل">
+        </div>
+        <div class="character mother float-anim">
+            <img src="images/mother.png" alt="أم هديل">
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <button class="back-btn" onclick="navigateTo('index.html')">
+            <i class="fa-solid fa-arrow-right"></i> الرئيسية
+        </button>
+        <h1 class="page-title fade-in-up">حديقتي الجميلة</h1>
+    </nav>
+
+    <main class="content-wrapper container" style="padding-top: 120px;">
+        <div class="inner-panel glass-panel fade-in-up" id="profile-content" style="display: none;">
+
+            <div style="font-size: 5rem; color: var(--action-orange); margin-bottom: 10px;" id="avatar-display">
+                <i class="fa-solid fa-child"></i>
+            </div>
+
+            <h2
+                style="color:#fff; font-family:var(--font-heading); font-size:2.5rem; text-shadow: 0 0 10px rgba(255,255,255,0.3);">
+                أهلاً بك يا <span id="profile-name" style="color:var(--warm-yellow)">بطل</span>!
+            </h2>
+            <p style="color:#ddd; font-size:1.2rem; margin-top:10px;">أنت مستكشف رائع لتاريخ المدينة المنورة.</p>
+
+            <div class="garden-wrapper">
+                <h3 class="garden-title"><i class="fa-solid fa-tree"></i> حديقة إنجازاتك</h3>
+
+                <p id="no-roses-msg" style="color:#aaa; font-size:1.1rem; display:none; padding:30px;">حديقتك فارغة
+                    الآن. ابدأ الرحلة واجمع الوردات الوردية لتملأها بالسعادة!</p>
+
+                <div class="flowers-grid" id="flowers-grid">
+                    <!-- Roses injected here -->
+                </div>
+
+                <div style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                    <div
+                        style="font-size: 3rem; color: var(--hot-pink); text-shadow: 0 0 15px rgba(240, 98, 146, 0.5);">
+                        <span id="roses-total-count">0</span> <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <p style="color:#eee">إجمالي الوردات الوردية المجمعة</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; display: flex; gap: 20px; justify-content: center;">
+                <button class="submit-btn" style="width: auto; padding: 15px 40px;"
+                    onclick="navigateTo('journey.html')">
+                    <i class="fa-solid fa-map"></i> اجمع المزيد من الوردات
+                </button>
+                <button class="submit-btn"
+                    style="width: auto; padding: 15px 40px; background: transparent; border: 2px solid var(--action-orange); color: var(--action-orange); box-shadow: none;"
+                    onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Shown if not logged in -->
+        <div class="inner-panel glass-panel fade-in-up" id="login-prompt"
+            style="display: none; text-align: center; max-width: 500px;">
+            <i class="fa-solid fa-lock" style="font-size: 4rem; color: #ccc; margin-bottom: 20px;"></i>
+            <h2 style="color:#fff; font-family:var(--font-heading);">ملفك غير مفتوح بعد!</h2>
+            <p style="color:#ddd; font-size:1.1rem; margin:20px 0;">يبدو أنك لم تسجل اسمك بعد لتتمكن من جمع الوردات
+                ورؤية حديقتك.</p>
+            <button class="submit-btn green" onclick="navigateTo('join.html')">إنشاء ملفي الآن</button>
+        </div>
+    </main>
+
+    <!-- Page Transition Overlay -->
+    <div id="page-transition-overlay" class="transition-overlay">
+        <div class="loader-flower"><i class="fa-solid fa-seedling"></i></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const state = loadState();
+
+            if (state.isLoggedIn) {
+                document.getElementById('profile-content').style.display = 'block';
+                document.getElementById('profile-name').innerText = state.name;
+                document.getElementById('roses-total-count').innerText = state.roses;
+
+                const avatarIcon = state.avatar === 'girl' ? 'fa-child-dress' : 'fa-child';
+                const avatarColor = state.avatar === 'girl' ? 'var(--soft-pink)' : 'var(--action-orange)';
+                document.getElementById('avatar-display').innerHTML = `<i class="fa-solid ${avatarIcon}" style="color:${avatarColor}"></i>`;
+
+                // Render flowers
+                const grid = document.getElementById('flowers-grid');
+                if (state.roses === 0) {
+                    document.getElementById('no-roses-msg').style.display = 'block';
+                } else {
+                    for (let i = 0; i < state.roses; i++) {
+                        const w = document.createElement('div');
+                        w.className = 'garden-flower';
+                        w.style.animationDelay = `${i * 0.1}s`;
+                        w.innerHTML = '<i class="fa-solid fa-seedling"></i>';
+                        // Add some random rotation to look natural
+                        const rot = Math.floor(Math.random() * 40) - 20;
+                        w.style.transform = `rotate(${rot}deg)`;
+                        grid.appendChild(w);
+                    }
+                }
+            } else {
+                document.getElementById('login-prompt').style.display = 'block';
+            }
+        });
+
+        function logout() {
+            if (confirm('هل أنت متأكد أنك تريد ترك حديقتك الجميلة الآن؟')) {
+                // Clear state
+                localStorage.removeItem('hadeel_state');
+                navigateTo('index.html');
+            }
+        }
+    </script>
+</body>
+
+</html>

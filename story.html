@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القصة | هديل الأثر</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-transition">
+
+    <!-- Sky Background -->
+    <div class="sky-background">
+        <div class="stars"></div>
+    </div>
+
+    <!-- Small Flying Characters -->
+    <div class="doves-small">
+        <div class="character hadeel float-anim">
+            <img src="images/hadeel.png" alt="هديل">
+        </div>
+        <div class="character mother float-anim">
+            <img src="images/mother.png" alt="أم هديل">
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <button class="back-btn" onclick="navigateTo('journey.html')">
+            <i class="fa-solid fa-arrow-right"></i> الخريطة
+        </button>
+        <h1 class="page-title fade-in-up" id="story-title">جاري التحميل...</h1>
+
+        <div id="mini-profile" class="mini-profile glass-effect hidden" onclick="navigateTo('profile.html')">
+            <span id="user-name-display" class="user-name"></span>
+            <div class="rose-badge">
+                <span id="user-roses-display">0</span>
+                <i class="fa-solid fa-seedling flower-icon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content-wrapper container">
+        <div class="inner-panel glass-panel fade-in-up" style="animation-delay: 0.2s;">
+
+            <div class="story-character story-mother bounce-in" style="animation-delay: 0.4s;">
+                <div>
+                    <span class="speaker-name"><i class="fa-solid fa-dove"></i> أم هديل</span>
+                    <p class="story-text" id="mother-text">"هنا يا ابنتي عبق التاريخ.. المكان يحمل في طياته الكثير من
+                        العبر."</p>
+                </div>
+            </div>
+
+            <div class="story-character story-hadeel bounce-in" style="animation-delay: 0.8s;">
+                <div>
+                    <span class="speaker-name"><i class="fa-solid fa-dove" style="color:#ccc"></i> هديل</span>
+                    <p class="story-text">"يا أمي، ماذا يعلمنا هذا المكان اليوم؟ أريد أن أعرف المزيد!"</p>
+                </div>
+            </div>
+
+            <!-- Video Placeholder -->
+            <div class="video-container bounce-in" style="animation-delay: 1s;" onclick="playFakeVideo(this)">
+                <i class="fa-solid fa-circle-play play-icon"></i>
+                <img src="https://images.unsplash.com/photo-1591522810850-58128c5fb089?q=80&w=1000&auto=format&fit=crop"
+                    style="position:absolute; width:100%; height:100%; object-fit:cover; opacity:0.3; z-index:-1"
+                    alt="Medina">
+                <p
+                    style="position:absolute; bottom:20px; color:#fff; font-family:var(--font-heading); font-size:1.2rem;">
+                    اضغط لمشاهدة المقطع التعريفي</p>
+            </div>
+
+            <div class="activity-section fade-in-up"
+                style="animation-delay: 1.2s; margin-top:40px; padding-top:40px; border-top:1px solid rgba(255,255,255,0.1);">
+                <h3
+                    style="color:var(--warm-yellow); font-family:var(--font-heading); margin-bottom:20px; font-size:1.8rem;">
+                    نشاط التحدي! 🎯</h3>
+                <p style="font-size:1.1rem; color:#ddd; margin-bottom:20px;">الآن دورك يا بطل، أكمل التحدي لتحصل على
+                    وردة جميلة تضاف إلى حديقتك.</p>
+
+                <button class="submit-btn green" onclick="completeActivity(this)">
+                    <i class="fa-solid fa-check-circle"></i> أكملت النشاط بنجاح
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Page Transition Overlay -->
+    <div id="page-transition-overlay" class="transition-overlay">
+        <div class="loader-flower"><i class="fa-solid fa-seedling"></i></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const landmarkId = urlParams.get('id') || 'nabawi';
+            const data = landmarksData[landmarkId];
+
+            if (data) {
+                document.getElementById('story-title').innerText = data.name;
+                document.getElementById('mother-text').innerText = `"${data.desc} هل تعلمين يا هديل مدى أهمية هذا المعلم في تاريخنا الإسلامي؟"`;
+            } else {
+                document.getElementById('story-title').innerText = "معلم غير معروف";
+            }
+        });
+
+        function playFakeVideo(element) {
+            element.innerHTML = '<p style="color:#fff; font-size:1.5rem;"><i class="fa-solid fa-spinner fa-spin"></i> جاري التشغيل...</p>';
+            element.style.background = '#111';
+            setTimeout(() => {
+                element.innerHTML = '<p style="color:var(--medina-green); font-size:1.5rem;"><i class="fa-solid fa-circle-check"></i> انتهى المقطع</p>';
+                element.style.border = '2px solid var(--medina-green)';
+            }, 3000);
+        }
+
+        function completeActivity(btn) {
+            const state = loadState();
+            if (!state.isLoggedIn) {
+                alert('عليك الانضمام إلينا أولاً لتجمع الوردات!');
+                navigateTo('join.html');
+                return;
+            }
+
+            btn.innerHTML = '<i class="fa-solid fa-seedling"></i> رائع! حصلت على وردة 🌸';
+            btn.classList.remove('green');
+            btn.classList.add('pink');
+            btn.disabled = true;
+
+            addRose(); // increments state and plays animation
+
+            setTimeout(() => {
+                navigateTo('journey.html');
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
+
+
+

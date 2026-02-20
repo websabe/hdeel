@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ابدأ الرحلة | هديل الأثر</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-transition">
+
+    <!-- Sky Background -->
+    <div class="sky-background">
+        <div class="stars"></div>
+    </div>
+
+    <!-- Small Flying Characters -->
+    <div class="doves-small">
+        <div class="character hadeel float-anim">
+            <img src="images/hadeel.png" alt="هديل">
+        </div>
+        <div class="character mother float-anim">
+            <img src="images/mother.png" alt="أم هديل">
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <button class="back-btn" onclick="navigateTo('index.html')">
+            <i class="fa-solid fa-arrow-right"></i> عودة
+        </button>
+        <h1 class="page-title fade-in-up">خريطة المعالم</h1>
+
+        <div id="mini-profile" class="mini-profile glass-effect hidden" onclick="navigateTo('profile.html')">
+            <span id="user-name-display" class="user-name"></span>
+            <div class="rose-badge">
+                <span id="user-roses-display">0</span>
+                <i class="fa-solid fa-seedling flower-icon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content-wrapper container">
+        <div class="inner-panel glass-panel fade-in-up">
+            <h2 style="color:var(--soft-pink); font-family:var(--font-heading); margin-bottom:15px; font-size:2rem;">إلى
+                أين سنحلق اليوم؟</h2>
+            <p style="color:#ddd; font-size:1.1rem;">اختر معلماً من المدينة المنورة لتستمع لقصته وتلعب نشاطه الممتع!</p>
+
+            <div class="landmarks-grid" id="landmarks-container">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Page Transition Overlay -->
+    <div id="page-transition-overlay" class="transition-overlay">
+        <div class="loader-flower"><i class="fa-solid fa-seedling"></i></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('landmarks-container');
+            let delay = 0.2;
+
+            for (const [id, data] of Object.entries(landmarksData)) {
+                const card = document.createElement('div');
+                card.className = 'landmark-card bounce-in';
+                card.style.animationDelay = `${delay}s`;
+                card.onclick = function () { navigateTo(`story.html?id=${id}`, this) };
+
+                card.innerHTML = `
+                    <i class="fa-solid ${data.icon}"></i>
+                    <h3>${data.name}</h3>
+                `;
+                container.appendChild(card);
+                delay += 0.1;
+            }
+        });
+    </script>
+</body>
+
+</html>

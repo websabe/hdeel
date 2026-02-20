@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انضم إلينا | هديل الأثر</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-transition">
+
+    <!-- Sky Background -->
+    <div class="sky-background">
+        <div class="stars"></div>
+    </div>
+
+    <!-- Small Flying Characters -->
+    <div class="doves-small">
+        <div class="character hadeel float-anim">
+            <img src="images/hadeel.png" alt="هديل">
+        </div>
+        <div class="character mother float-anim">
+            <img src="images/mother.png" alt="أم هديل">
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <button class="back-btn" onclick="navigateTo('index.html')">
+            <i class="fa-solid fa-arrow-right"></i> الرئيسية
+        </button>
+        <h1 class="page-title fade-in-up">انضم إلى أصدقاء هديل</h1>
+    </nav>
+
+    <main class="content-wrapper container" style="justify-content: center; padding-top: 60px;">
+        <div class="inner-panel glass-panel fade-in-up" style="max-width: 500px; padding: 40px;">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <i class="fa-solid fa-child-reaching"
+                    style="font-size: 4rem; color: var(--soft-pink); margin-bottom: 15px;"></i>
+                <h2 style="color:#fff; font-family:var(--font-heading); font-size:2rem;">ملفي الشخصي</h2>
+                <p style="color:#ddd; font-size:1.1rem; margin-top:10px;">سجل اسمك لتبدأ بجمع الوردات الجميلة في كل مرة
+                    تنجز فيها تحدياً!</p>
+            </div>
+
+            <form id="join-form" onsubmit="handleJoin(event)">
+                <div class="form-group">
+                    <label class="form-label">ما هو اسمك الجميل يا بطل؟</label>
+                    <input type="text" id="user-name" class="form-control" placeholder="اكتب اسمك هنا..." required
+                        minlength="2">
+                </div>
+
+                <div class="form-group" style="margin-top: 30px;">
+                    <label class="form-label">اختر شخصيتك المفضلة للملف:</label>
+                    <div style="display: flex; gap: 15px; justify-content: center;">
+                        <label style="cursor: pointer; text-align: center;">
+                            <input type="radio" name="avatar" value="boy" checked style="display: none;"
+                                onchange="updateIcon(this)">
+                            <div class="avatar-icon active"
+                                style="font-size: 3rem; color: var(--action-orange); background: rgba(0,0,0,0.2); padding: 15px; border-radius: 50%; border: 2px solid var(--action-orange);">
+                                <i class="fa-solid fa-child"></i>
+                            </div>
+                        </label>
+                        <label style="cursor: pointer; text-align: center;">
+                            <input type="radio" name="avatar" value="girl" style="display: none;"
+                                onchange="updateIcon(this)">
+                            <div class="avatar-icon"
+                                style="font-size: 3rem; color: var(--soft-pink); background: rgba(0,0,0,0.2); padding: 15px; border-radius: 50%; border: 2px solid transparent;">
+                                <i class="fa-solid fa-child-dress"></i>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" style="margin-top: 20px;">
+                    <i class="fa-solid fa-rocket"></i> هيا لننطلق!
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Page Transition Overlay -->
+    <div id="page-transition-overlay" class="transition-overlay">
+        <div class="loader-flower"><i class="fa-solid fa-seedling"></i></div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Redirect if already logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            const state = loadState();
+            if (state.isLoggedIn) {
+                navigateTo('profile.html');
+            }
+        });
+
+        function updateIcon(radio) {
+            document.querySelectorAll('.avatar-icon').forEach(el => el.style.borderColor = 'transparent');
+            radio.nextElementSibling.style.borderColor = radio.value === 'boy' ? 'var(--action-orange)' : 'var(--soft-pink)';
+        }
+
+        function handleJoin(e) {
+            e.preventDefault();
+            const name = document.getElementById('user-name').value.trim();
+            if (!name) return;
+
+            // Initialize fresh state
+            const newState = {
+                isLoggedIn: true,
+                name: name,
+                roses: 0,
+                avatar: document.querySelector('input[name="avatar"]:checked').value
+            };
+
+            saveState(newState);
+
+            // Show bloom and redirect
+            triggerBloomEffect();
+
+            // Re-use logic to fly character
+            const btn = document.querySelector('button[type="submit"]');
+            navigateTo('profile.html', btn);
+        }
+    </script>
+</body>
+
+</html>

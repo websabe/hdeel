@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصادرنا | هديل الأثر</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-transition">
+
+    <!-- Sky Background -->
+    <div class="sky-background">
+        <div class="stars"></div>
+    </div>
+
+    <!-- Small Flying Characters -->
+    <div class="doves-small">
+        <div class="character hadeel float-anim">
+            <img src="images/hadeel.png" alt="هديل">
+        </div>
+        <div class="character mother float-anim">
+            <img src="images/mother.png" alt="أم هديل">
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <button class="back-btn" onclick="navigateTo('index.html')">
+            <i class="fa-solid fa-arrow-right"></i> الرئيسية
+        </button>
+        <h1 class="page-title fade-in-up">مصادرنا الموثوقة 📚</h1>
+
+        <div id="mini-profile" class="mini-profile glass-effect hidden" onclick="navigateTo('profile.html')">
+            <span id="user-name-display" class="user-name"></span>
+            <div class="rose-badge">
+                <span id="user-roses-display">0</span>
+                <i class="fa-solid fa-seedling flower-icon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content-wrapper container">
+        <div class="inner-panel glass-panel fade-in-up" style="max-width: 800px; text-align: right; padding: 40px;">
+
+            <p style="font-size: 1.2rem; line-height: 2; margin-bottom: 30px; color: #eee; text-align: center;">لضمان
+                تقديم محتوى تاريخي دقيق وموثوق للأطفال، اعتمدنا على مجموعة من المصادر الرصينة، وتم تبسيطها لتناسب الفئة
+                العمرية دون الإخلال بصحتها.</p>
+
+            <div
+                style="background: rgba(0,0,0,0.2); border-radius: var(--border-radius-md); padding: 30px; margin-bottom: 20px; border-right: 4px solid var(--action-orange);">
+                <h3
+                    style="color: var(--action-orange); font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 15px;">
+                    <i class="fa-solid fa-book"></i> الكتب والمراجع المعتمدة
+                </h3>
+                <ul style="list-style-type: disc; margin-right: 20px; line-height: 2; color: #ddd; font-size: 1.1rem;">
+                    <li>كتب السيرة النبوية الشريفة.</li>
+                    <li>المراجع التاريخية لتاريخ معالم مدينة رسول الله ﷺ.</li>
+                </ul>
+            </div>
+
+            <div
+                style="background: rgba(0,0,0,0.2); border-radius: var(--border-radius-md); padding: 30px; margin-bottom: 20px; border-right: 4px solid var(--medina-green);">
+                <h3
+                    style="color: var(--medina-green); font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 15px;">
+                    <i class="fa-solid fa-building-columns"></i> الجهات الرسمية
+                </h3>
+                <ul style="list-style-type: disc; margin-right: 20px; line-height: 2; color: #ddd; font-size: 1.1rem;">
+                    <li>مجلدات دارة الملك عبدالعزيز.</li>
+                    <li>الإصدارات التوثيقية من هيئة تطوير المدينة المنورة.</li>
+                </ul>
+            </div>
+
+            <div
+                style="background: rgba(0,0,0,0.2); border-radius: var(--border-radius-md); padding: 30px; border-right: 4px solid var(--soft-pink);">
+                <h3
+                    style="color: var(--soft-pink); font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 15px;">
+                    <i class="fa-solid fa-check-circle"></i> منهجية التوثيق
+                </h3>
+                <p style="line-height: 2; color: #ddd; font-size: 1.1rem;">
+                    تمت مراجعة جميع النصوص السردية والقصصية بعناية لتبسيط الروايات المعقدة والمحافظة على القيم التربوية
+                    والتاريخية بما يتناسب مع فهم الناشئة واهتماماتهم الرقمية.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Page Transition Overlay -->
+    <div id="page-transition-overlay" class="transition-overlay">
+        <div class="loader-flower"><i class="fa-solid fa-seedling"></i></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسأل هديل | هديل الأثر</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-transition">
+
+    <!-- Sky Background -->
+    <div class="sky-background">
+        <div class="stars"></div>
+    </div>
+
+    <!-- Small Flying Characters -->
+    <div class="doves-small">
+        <div class="character hadeel float-anim">
+            <img src="images/hadeel.png" alt="هديل">
+        </div>
+        <div class="character mother float-anim">
+            <img src="images/mother.png" alt="أم هديل">
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <button class="back-btn" onclick="navigateTo('index.html')">
+            <i class="fa-solid fa-arrow-right"></i> الرئيسية
+        </button>
+        <h1 class="page-title fade-in-up">اسأل هديل</h1>
+
+        <div id="mini-profile" class="mini-profile glass-effect hidden" onclick="navigateTo('profile.html')">
+            <span id="user-name-display" class="user-name"></span>
+            <div class="rose-badge">
+                <span id="user-roses-display">0</span>
+                <i class="fa-solid fa-seedling flower-icon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content-wrapper container">
+        <div class="inner-panel glass-panel fade-in-up" style="max-width: 700px; padding: 40px;">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <i class="fa-regular fa-comment-dots"
+                    style="font-size: 4rem; color: var(--action-orange); margin-bottom: 15px;"></i>
+                <h2 style="color:var(--soft-pink); font-family:var(--font-heading); font-size:2rem;">هل لديك سؤال يا
+                    صديقي؟</h2>
+                <p style="color:#ddd; font-size:1.1rem; margin-top:10px;">اكتب سؤالك هنا وهديل سترد عليك فوراً وبطريقة
+                    ممتعة!</p>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="question-input" class="form-control"
+                    placeholder="مثال: من هو الصحابي الذي أشار بحفر الخندق؟" onkeypress="handleEnter(event)">
+            </div>
+
+            <button class="submit-btn" onclick="askQuestion()">
+                <i class="fa-solid fa-paper-plane"></i> أرسل سؤالي لهديل
+            </button>
+
+            <!-- Chat Bubble Response -->
+            <div id="response-bubble" class="chat-bubble">
+                <strong
+                    style="color: var(--soft-pink); font-family: var(--font-heading); display: block; margin-bottom: 10px;">
+                    <i class="fa-solid fa-dove"></i> هديل تقول:
+                </strong>
+                <span id="response-text"></span>
+
+                <div id="bonus-action" style="margin-top:20px; text-align:center; display:none;">
+                    <p style="font-size: 1rem; color: #ccc; margin-bottom:15px;">هل أنت مستعد لتحدي صغير لتثبيت هذه
+                        المعلومة؟</p>
+                    <button class="submit-btn green" style="padding: 10px; font-size: 1.1rem;"
+                        onclick="winRose(this)">أنا مستعد! أعطني التحدي 💪</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Page Transition Overlay -->
+    <div id="page-transition-overlay" class="transition-overlay">
+        <div class="loader-flower"><i class="fa-solid fa-seedling"></i></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script>
+        function handleEnter(e) {
+            if (e.key === 'Enter') askQuestion();
+        }
+
+        function askQuestion() {
+            const input = document.getElementById('question-input').value;
+            if (!input.trim()) return alert("الرجاء كتابة سؤالك أولاً!");
+
+            const bubble = document.getElementById('response-bubble');
+            const textEl = document.getElementById('response-text');
+            const bonus = document.getElementById('bonus-action');
+            const btn = document.querySelector('.submit-btn');
+
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التفكير...';
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                bubble.style.display = 'block';
+                textEl.innerHTML = '';
+                bonus.style.display = 'none';
+
+                let reply = "سؤال ذكي ورائع جداً! الإجابة باختصار هي أن مدينة رسول الله مليئة بالقصص العظيمة التي تعلمنا الأخلاق الحميدة والحب. ";
+
+                if (input.includes("خندق")) {
+                    reply = "إنه الصحابي الجليل سلمان الفارسي رضي الله عنه! كانت فكرة رائعة لحماية المدينة.";
+                } else if (input.includes("قباء")) {
+                    reply = "مسجد قباء هو أول مسجد بني في الإسلام، والصلاة فيه تعدل عُمرة مجزية كاملة بالتأكيد!";
+                }
+
+                typeWriter(reply, textEl, 0, () => {
+                    bonus.style.display = 'block';
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> أرسل سؤالي لهديل';
+                    btn.style.opacity = '1';
+                });
+            }, 1000);
+        }
+
+        function typeWriter(text, element, i, callback) {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                setTimeout(() => typeWriter(text, element, i + 1, callback), 30);
+            } else if (callback) {
+                callback();
+            }
+        }
+
+        function winRose(btn) {
+            addRose();
+            btn.className = 'submit-btn pink';
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> لقد ربحت التحدي!';
+            btn.onclick = null;
+        }
+    </script>
+</body>
+
+</html>
